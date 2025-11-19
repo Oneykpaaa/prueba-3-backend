@@ -1,0 +1,18 @@
+<h1>ESTE ES EL TEMPLATE CORRECTO</h1>
+
+<h1>Listado de Salas</h1>
+
+
+{% for sala in salas %}
+<div style="margin-bottom:20px; border:1px solid #ccc; padding:10px;">
+    <h3>{{ sala.nombre }}</h3>
+    <p>Capacidad: {{ sala.capacidad_maxima }}</p>
+    <p>Estado: {{ sala.disponible|yesno:"Disponible,Reservada" }}</p>
+
+    <a href="{% url 'detalle_sala' sala.id %}">Ver detalle</a>
+
+    {% if sala.disponible %}
+        | <a href="{% url 'crear_reserva' sala.id %}">Reservar</a>
+    {% endif %}
+</div>
+{% endfor %}

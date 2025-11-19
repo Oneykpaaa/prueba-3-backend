@@ -1,0 +1,12 @@
+<h1>{{ sala.nombre }}</h1>
+
+<p>Capacidad máxima: {{ sala.capacidad_maxima }}</p>
+<p>Disponible: {{ sala.disponible|yesno:"Sí,No" }}</p>
+
+{% if reserva %}
+<h2>Reserva activa</h2>
+<p>Inicio: {{ reserva.fecha_inicio }}</p>
+<p>Término: {{ reserva.fecha_termino }}</p>
+
+<p><strong>Tiempo restante:</strong> {{ reserva.tiempo_restante }}</p>
+{% endif %}
